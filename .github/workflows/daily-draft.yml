@@ -1,0 +1,105 @@
+name: Daily draft
+
+# AI writes + fact-checks + renders an episode and opens a Pull Request.
+# Merge the PR = approve (it posts at the slot shown). Close it = skip.
+on:
+  schedule:
+    - cron: "7 5 * * 1,3,6"   # 08:07 Nairobi on Mon/Wed/Sat (posts 21:00 same day if approved)
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional topic (leave empty to let the AI pick)"
+        required: false
+      africa:
+        description: "Force an African tech story"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency: daily-draft
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1
+      - run: python get_models.py
+
+      - name: Write story (AI)
+        id: write
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.topic }}" ]; then ARGS="--topic \"${{ github.event.inputs.topic }}\""; fi
+          if [ "${{ github.event.inputs.africa }}" = "true" ]; then ARGS="$ARGS --africa"; fi
+          STORY=$(eval python write_story.py $ARGS | tail -n 1)
+          echo "story=$STORY" >> "$GITHUB_OUTPUT"
+          echo "slug=$(basename "$STORY" .json)" >> "$GITHUB_OUTPUT"
+
+      - name: Fact-check (AI)
+        id: factcheck
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python fact_check.py "${{ steps.write.outputs.story }}"
+
+      - name: Render video + cover
+        env:
+          KOKORO_DIR: models
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python make_video.py "${{ steps.write.outputs.story }}"
+
+      - name: Queue at next slot
+        id: queue
+        run: echo "post_at=$(python queue_draft.py "${{ steps.write.outputs.story }}")" >> "$GITHUB_OUTPUT"
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SLUG="${{ steps.write.outputs.slug }}"
+          BR="draft/$SLUG"
+          git config user.name "verifytech-bot"
+          git config user.email "verifytech-bot@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add "stories/$SLUG.json" "queue/$SLUG" voices || true
+          git commit -m "Draft: $SLUG"
+          git push -u origin "$BR"
+          STATUS="✅ Fact-check passed"
+          LABEL="draft"
+          if [ "${{ steps.factcheck.outcome }}" != "success" ]; then STATUS="❌ Fact-check found issues: fix before merging"; LABEL="needs-fixes"; fi
+          gh label create draft --color 0E8A16 2>/dev/null || true
+          gh label create needs-fixes --color D93F0B 2>/dev/null || true
+          {
+            echo "## $STATUS"
+            echo
+            echo "**Posts at:** ${{ steps.queue.outputs.post_at }} (if merged before then)"
+            echo
+            echo "▶️ Watch: open \`queue/$SLUG/video.mp4\` in the *Files changed* tab → *View file*"
+            echo
+            echo "**Merge** = approve & schedule · **Close** = skip · To change lines, edit \`stories/$SLUG.json\` in this PR and the video re-renders automatically."
+            echo
+            echo "### Caption"
+            echo '```'
+            cat "queue/$SLUG/caption.txt"
+            echo '```'
+            echo
+            cat "queue/$SLUG/FACTCHECK.md" 2>/dev/null || echo "_No fact-check report_"
+          } > pr_body.md
+          gh pr create --title "🎬 New episode: $SLUG" --body-file pr_body.md --label "$LABEL" --base "${{ github.event.repository.default_branch }}" --head "$BR"

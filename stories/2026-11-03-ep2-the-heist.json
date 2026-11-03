@@ -1,0 +1,192 @@
+{
+  "slug": "2026-11-03-ep2-the-heist",
+  "episode": "EP.2",
+  "series": "BYTE & GLITCH",
+  "title": "The heist",
+  "voice_dir": "voices/ep2",
+  "tail": 0.6,
+  "music_mood": "tense",
+  "voices": {
+    "byte": {
+      "provider": "elevenlabs",
+      "voice_id": "wfDOIda26ysF4KJAAUlG",
+      "name": "EJ Calm",
+      "model": "eleven_v4"
+    },
+    "glitch": {
+      "provider": "elevenlabs",
+      "voice_id": "S0ypc51SmsvcKXTWvjqJ",
+      "name": "Kai - Energetic Anime Hero",
+      "model": "eleven_v4"
+    }
+  },
+  "cover": {
+    "headline": "$6.3 BILLION\nVANISHED",
+    "sub": "...and my money was in there",
+    "set": "vault",
+    "prop": "laptop",
+    "glitch": "shocked",
+    "byte": "serious"
+  },
+  "caption": "Glitch's crypto got stuck in a $6.3 BILLION heist 😳\n\nPer Reuters (Oct 30): most of it was taken from Binance in about 20 minutes, starting with one compromised laptop. Binance paused withdrawals and says it'll cover customer losses.\n\nWould you keep your crypto on an exchange after this? 👇\nPart 2 drops next: the freezers 🧊🔥",
+  "hashtags": [
+    "#Crypto",
+    "#Binance",
+    "#Cybersecurity",
+    "#TechNews",
+    "#Hackers",
+    "#Bitcoin",
+    "#TechStories",
+    "#AnimatedSeries"
+  ],
+  "sources": [
+    {
+      "id": "heist",
+      "outlet": "Reuters",
+      "url": "staradvertiser.com (Reuters)",
+      "date": "Oct 30, 2026",
+      "headline": "North Korean hackers blamed for $6.3B heist from crypto firm Binance",
+      "link": "https://www.staradvertiser.com/2026/10/30/breaking-news/north-korean-hackers-blamed-for-6-3b-heist-from-crypto-firm-binance/"
+    }
+  ],
+  "scenes": [
+    {
+      "speaker": "glitch",
+      "text": "Someone just took six point three billion dollars from Binance... and my crypto is in there!",
+      "voice_prompt": "[shocked] Someone just took six point three billion dollars from Binance... [panicked] and my crypto is in there!",
+      "set": "vault",
+      "mood": {
+        "glitch": "panic",
+        "byte": "hidden"
+      },
+      "sticker": "$6.3 BILLION\nGONE",
+      "sfx": [
+        "alarm"
+      ],
+      "shot": "close_glitch",
+      "insert": {
+        "type": "counter",
+        "value": 6.3,
+        "label": "TAKEN FROM BINANCE"
+      },
+      "insert_at": 0
+    },
+    {
+      "speaker": "byte",
+      "text": "Most of it in about twenty minutes.",
+      "voice_prompt": "Most of it in about twenty minutes.",
+      "set": "vault",
+      "enter": "byte",
+      "mood": {
+        "glitch": "shocked",
+        "byte": "serious"
+      },
+      "source": "heist",
+      "sfx": [
+        "whoosh",
+        "ding"
+      ],
+      "insert": {
+        "type": "timer",
+        "minutes": 20,
+        "label": "FOR MOST OF THE THEFT"
+      },
+      "insert_at": 0,
+      "pause_before": 0.35
+    },
+    {
+      "speaker": "glitch",
+      "text": "How do you even rob a crypto exchange?!",
+      "voice_prompt": "[panicked] How do you even rob a crypto exchange?!",
+      "set": "vault",
+      "mood": {
+        "glitch": "panic",
+        "byte": "serious"
+      },
+      "sticker": "HOW?!",
+      "sfx": [
+        "pop"
+      ],
+      "shot": "close_glitch"
+    },
+    {
+      "speaker": "byte",
+      "text": "It started with one compromised laptop. Then they slipped past the system that approves withdrawals.",
+      "voice_prompt": "It started with one compromised laptop. Then they slipped past the system that approves withdrawals.",
+      "set": "vault",
+      "mood": {
+        "glitch": "listening",
+        "byte": "serious"
+      },
+      "source": "heist",
+      "sfx": [
+        "whoosh"
+      ],
+      "insert": {
+        "type": "laptop"
+      },
+      "insert_at": 0
+    },
+    {
+      "speaker": "glitch",
+      "text": "So where's MY money?",
+      "voice_prompt": "[whispering] So where's MY money?",
+      "set": "vault",
+      "mood": {
+        "glitch": "whisper",
+        "byte": "calm"
+      },
+      "shot": "close_glitch",
+      "sfx": []
+    },
+    {
+      "speaker": "byte",
+      "text": "Frozen. Binance paused withdrawals. It said they should be back within forty-eight hours.",
+      "voice_prompt": "Frozen. Binance paused withdrawals. It said they should be back within forty-eight hours.",
+      "set": "vault",
+      "mood": {
+        "glitch": "sad",
+        "byte": "calm"
+      },
+      "source": "heist",
+      "sfx": [
+        "hit"
+      ],
+      "pause_before": 0.3,
+      "insert": {
+        "type": "phone",
+        "title": "WITHDRAWALS PAUSED",
+        "sub": "expected back within 48h"
+      },
+      "insert_at": 1
+    },
+    {
+      "speaker": "byte",
+      "text": "Analysts blamed North Korea, which usually denies these. And Binance says it will cover customer losses.",
+      "voice_prompt": "Analysts blamed North Korea, which usually denies these. And Binance says it will cover customer losses.",
+      "set": "vault",
+      "mood": {
+        "glitch": "suspicious",
+        "byte": "calm"
+      },
+      "source": "heist",
+      "sfx": []
+    },
+    {
+      "speaker": "glitch",
+      "text": "Fine. I'll pay cash. I'm going grocery shopping. What could possibly go wrong?",
+      "voice_prompt": "[determined] Fine. I'll pay cash. I'm going grocery shopping. [beat] What could possibly go wrong?",
+      "set": "supermarket",
+      "mood": {
+        "glitch": "determined",
+        "byte": "smirk"
+      },
+      "sticker": "PART 2 →",
+      "sfx": [
+        "whoosh"
+      ],
+      "outro": "part2",
+      "shot": "two"
+    }
+  ]
+}

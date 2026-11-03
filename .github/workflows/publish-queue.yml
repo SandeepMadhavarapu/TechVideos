@@ -1,0 +1,50 @@
+name: Publish queue
+
+# Posts approved (merged) Reels from queue/ when their time arrives.
+on:
+  schedule:
+    - cron: "7 * * * *"   # hourly at :07 (posts land within ~7 min of their slot)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency: publish-queue
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anything due?
+        id: due
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import glob, json, datetime as dt
+          now = dt.datetime.now(dt.timezone.utc)
+          due = [p for p in glob.glob("queue/*/post.json") if dt.datetime.fromisoformat(json.load(open(p))["post_at"]) <= now]
+          print("count=%d" % len(due))
+          EOF
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.count != '0'
+        with:
+          python-version: "3.12"
+      - if: steps.due.outputs.count != '0'
+        run: pip install requests python-dotenv
+      - name: Post
+        if: steps.due.outputs.count != '0'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python publish_queue.py
+      - name: Record
+        if: steps.due.outputs.count != '0'
+        run: |
+          git config user.name "verifytech-bot"
+          git config user.email "verifytech-bot@users.noreply.github.com"
+          git add -A queue posted
+          git commit -m "Posted reel(s)" || exit 0
+          git push

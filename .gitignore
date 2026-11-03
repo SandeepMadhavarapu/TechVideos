@@ -1,0 +1,7 @@
+.env
+output/
+models/
+__pycache__/
+*.kokoro.npy
+*.kokoro.npy.key
+*.wav

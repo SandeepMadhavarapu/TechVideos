@@ -1,0 +1,40 @@
+name: Weekly report
+
+# Sundays: pull Reels insights, AI summary, update insights/learnings.md
+# (which the story writer reads), and open an issue so you both get notified.
+on:
+  schedule:
+    - cron: "13 6 * * 0"   # 09:13 Nairobi, Sunday
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests python-dotenv anthropic feedparser
+      - name: Build report
+        id: rep
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: echo "path=$(python insights.py | tail -n 1)" >> "$GITHUB_OUTPUT"
+      - name: Commit + notify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "verifytech-bot"
+          git config user.email "verifytech-bot@users.noreply.github.com"
+          git add insights
+          git commit -m "Weekly report" || true
+          git push || true
+          gh issue create --title "📊 Weekly report $(date +%F)" --body-file "${{ steps.rep.outputs.path }}"

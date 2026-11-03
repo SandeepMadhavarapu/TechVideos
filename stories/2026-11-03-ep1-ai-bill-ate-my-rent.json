@@ -1,0 +1,316 @@
+{
+  "slug": "2026-11-03-ep1-ai-bill-ate-my-rent",
+  "episode": "EP.1",
+  "series": "BYTE & GLITCH",
+  "title": "My AI bill ate my rent",
+  "voice_dir": "voices/ep1",
+  "tempo": 1.08,
+  "voices": {
+    "byte": {
+      "provider": "elevenlabs",
+      "voice_id": "wfDOIda26ysF4KJAAUlG",
+      "name": "EJ Calm",
+      "model": "eleven_v4"
+    },
+    "glitch": {
+      "provider": "elevenlabs",
+      "voice_id": "S0ypc51SmsvcKXTWvjqJ",
+      "name": "Kai - Energetic Anime Hero",
+      "model": "eleven_v4"
+    }
+  },
+  "cover": {
+    "headline": "MY AI BILL\nATE MY RENT",
+    "sub": "...then Claude dropped THIS",
+    "set": "bedroom_night",
+    "glitch": "panic",
+    "byte": "smirk",
+    "prop": "bill_cover"
+  },
+  "caption": "Glitch's app went viral at 3am... and the AI bill ate the rent 😭 Then Byte showed up with everything Claude shipped this fall.\n\nOpus 5.5 · Sonnet 5.5 · Haiku 5.5 · the S-1 filing · and a Mythos 5.5 rumor 👀\n\nAll facts from Anthropic's announcements (Sep 22 – Oct 26, 2026). Mythos 5.5 is unconfirmed.\n\nWhich model are you switching to? 👇 Follow for Ep.2",
+  "hashtags": [
+    "#Claude",
+    "#Anthropic",
+    "#AI",
+    "#AINews",
+    "#TechNews",
+    "#ClaudeAI",
+    "#Coding",
+    "#Startup",
+    "#TechStories",
+    "#AnimatedSeries"
+  ],
+  "sources": [
+    {
+      "id": "opus",
+      "outlet": "Anthropic",
+      "url": "anthropic.com/claude-opus-5-5",
+      "date": "Sep 22, 2026",
+      "headline": "Introducing Claude Opus 5.5",
+      "link": "https://www.anthropic.com/claude-opus-5-5"
+    },
+    {
+      "id": "sonnet",
+      "outlet": "Anthropic",
+      "url": "anthropic.com/claude-sonnet-5-5",
+      "date": "Sep 28, 2026",
+      "headline": "Introducing Claude Sonnet 5.5",
+      "link": "https://www.anthropic.com/claude-sonnet-5-5"
+    },
+    {
+      "id": "haiku",
+      "outlet": "Anthropic",
+      "url": "anthropic.com/claude-haiku-5-5",
+      "date": "Oct 7, 2026",
+      "headline": "Introducing Claude Haiku 5.5",
+      "link": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    {
+      "id": "s1",
+      "outlet": "Anthropic",
+      "url": "anthropic.com/news/s1-sec",
+      "date": "Oct 26, 2026",
+      "headline": "Anthropic files S-1 with the SEC for proposed initial public offering",
+      "link": "https://www.anthropic.com/news/s1-sec"
+    },
+    {
+      "id": "mythos",
+      "outlet": "TestingCatalog",
+      "url": "testingcatalog.com",
+      "date": "Nov 1, 2026",
+      "headline": "Anthropic prepares to release Claude Mythos 5.5 model",
+      "rumor": true,
+      "link": "https://www.testingcatalog.com/anthropic-prepares-to-release-claude-mythos-5-5-model/"
+    }
+  ],
+  "scenes": [
+    {
+      "speaker": "glitch",
+      "set": "bedroom_night",
+      "prop": "bill",
+      "mood": {
+        "glitch": "panic",
+        "byte": "hidden"
+      },
+      "sticker": "MY AI BILL\nATE MY RENT",
+      "sfx": [
+        "alarm"
+      ],
+      "voice_prompt": "[panicked] It's 3 a.m. My app just went viral... [voice cracking] and my AI bill just ate my rent!",
+      "text": "It's 3 a.m. My app just went viral... and my AI bill just ate my rent!"
+    },
+    {
+      "speaker": "byte",
+      "set": "bedroom_night",
+      "prop": "bill",
+      "mood": {
+        "glitch": "sad",
+        "byte": "smirk"
+      },
+      "enter": "byte",
+      "sticker": "",
+      "sfx": [
+        "whoosh"
+      ],
+      "voice_prompt": "[calm, amused] Breathe, Glitch. You're still running last season's models. [beat] Claude just shipped a whole new lineup.",
+      "text": "Breathe, Glitch. You're still running last season's models. Claude just shipped a whole new lineup."
+    },
+    {
+      "speaker": "glitch",
+      "set": "bedroom_night",
+      "prop": "",
+      "mood": {
+        "glitch": "suspicious",
+        "byte": "calm"
+      },
+      "sticker": "",
+      "sfx": [],
+      "voice_prompt": "[sniffles, suspicious] ...A new lineup? Since when?",
+      "text": "A new lineup? Since when?"
+    },
+    {
+      "speaker": "byte",
+      "set": "server_room",
+      "prop": "price_drop",
+      "mood": {
+        "glitch": "listening",
+        "byte": "proud"
+      },
+      "sticker": "OPUS 5.5",
+      "stat": "-40%",
+      "stat_label": "cost vs Opus 5",
+      "source": "opus",
+      "sfx": [
+        "whoosh",
+        "ding"
+      ],
+      "voice_prompt": "September twenty-second. Opus 5.5. Anthropic says it leads in agentic coding and knowledge work... [pause] and it costs about forty percent less to run than Opus 5.",
+      "text": "September twenty-second. Opus 5.5. Anthropic says it leads in agentic coding and knowledge work... and it costs about forty percent less to run than Opus 5."
+    },
+    {
+      "speaker": "glitch",
+      "set": "server_room",
+      "prop": "coins",
+      "mood": {
+        "glitch": "shocked_happy",
+        "byte": "smirk"
+      },
+      "sticker": "RENT\nRESTORED",
+      "sfx": [
+        "coins"
+      ],
+      "voice_prompt": "[gasps] Forty percent?! [excited] That's my rent coming back!",
+      "text": "Forty percent?! That's my rent coming back!"
+    },
+    {
+      "speaker": "byte",
+      "set": "city_night",
+      "prop": "speed",
+      "mood": {
+        "glitch": "shocked",
+        "byte": "proud"
+      },
+      "sticker": "SONNET 5.5",
+      "stat": "30%+",
+      "stat_label": "faster · up to 30% cheaper",
+      "source": "sonnet",
+      "sfx": [
+        "whoosh",
+        "ding",
+        "pop"
+      ],
+      "voice_prompt": "Six days later... Sonnet 5.5. Over thirty percent faster, and up to thirty percent cheaper for most work.",
+      "text": "Six days later... Sonnet 5.5. Over thirty percent faster, and up to thirty percent cheaper for most work.",
+      "silent": 2.8
+    },
+    {
+      "speaker": "glitch",
+      "set": "city_night",
+      "prop": "speed",
+      "mood": {
+        "glitch": "scheming",
+        "byte": "calm"
+      },
+      "sticker": "FASTER\n+ CHEAPER?",
+      "sfx": [],
+      "voice_prompt": "[whispering, scheming] So I swap my app to Sonnet... [grinning] and it gets faster AND cheaper?",
+      "text": "So I swap my app to Sonnet... and it gets faster AND cheaper?"
+    },
+    {
+      "speaker": "byte",
+      "set": "city_night",
+      "prop": "swarm",
+      "mood": {
+        "glitch": "listening",
+        "byte": "proud"
+      },
+      "sticker": "HAIKU 5.5",
+      "stat": "FASTEST",
+      "stat_label": "small model yet",
+      "source": "haiku",
+      "sfx": [
+        "whoosh",
+        "ding"
+      ],
+      "voice_prompt": "[warm] Exactly. And on October seventh, Haiku 5.5. Their fastest small model, built for running swarms of little helper agents.",
+      "text": "Exactly. And on October seventh, Haiku 5.5. Their fastest small model, built for running swarms of little helper agents."
+    },
+    {
+      "speaker": "glitch",
+      "set": "sunrise",
+      "prop": "swarm",
+      "mood": {
+        "glitch": "hyped",
+        "byte": "happy"
+      },
+      "sticker": "UNSTOPPABLE",
+      "sfx": [
+        "pop",
+        "coins"
+      ],
+      "voice_prompt": "[hyped] Tiny helpers! Hundreds of them! [laughs] My app is unstoppable!",
+      "text": "Tiny helpers! Hundreds of them! My app is unstoppable!",
+      "silent": 1.9
+    },
+    {
+      "speaker": "byte",
+      "set": "wall_street",
+      "prop": "ticker",
+      "mood": {
+        "glitch": "listening",
+        "byte": "serious"
+      },
+      "sticker": "PLOT TWIST",
+      "source": "s1",
+      "sfx": [
+        "hit",
+        "ding"
+      ],
+      "voice_prompt": "[dry] Then... the plot twist. On October twenty-sixth, Anthropic filed with the SEC for a proposed IPO.",
+      "text": "Then... the plot twist. On October twenty-sixth, Anthropic filed with the SEC for a proposed IPO."
+    },
+    {
+      "speaker": "glitch",
+      "set": "wall_street",
+      "prop": "ticker",
+      "mood": {
+        "glitch": "shocked",
+        "byte": "smirk"
+      },
+      "sticker": "WALL STREET?!",
+      "sfx": [
+        "pop"
+      ],
+      "voice_prompt": "[stunned] Wait. The AI company... is going to Wall Street?",
+      "text": "Wait. The AI company... is going to Wall Street?"
+    },
+    {
+      "speaker": "glitch",
+      "set": "stakeout",
+      "prop": "searchlight",
+      "mood": {
+        "glitch": "whisper",
+        "byte": "serious"
+      },
+      "sticker": "MYTHOS 5.5?",
+      "source": "mythos",
+      "sfx": [
+        "whoosh",
+        "ding"
+      ],
+      "voice_prompt": "[whispering] And I heard whispers... about Mythos 5.5.",
+      "text": "And I heard whispers... about Mythos 5.5.",
+      "silent": 2.4
+    },
+    {
+      "speaker": "byte",
+      "set": "stakeout",
+      "prop": "searchlight",
+      "mood": {
+        "glitch": "listening",
+        "byte": "serious"
+      },
+      "sticker": "RUMOR ONLY",
+      "source": "mythos",
+      "sfx": [],
+      "voice_prompt": "[serious] Rumor only. A version number spotted on their site. Nothing official yet.",
+      "text": "Rumor only. A version number spotted on their site. Nothing official yet."
+    },
+    {
+      "speaker": "glitch",
+      "set": "stakeout",
+      "prop": "searchlight",
+      "mood": {
+        "glitch": "determined",
+        "byte": "smirk"
+      },
+      "sticker": "EP.2 SOON",
+      "sfx": [
+        "hit"
+      ],
+      "outro": true,
+      "voice_prompt": "[determined] Then we stake it out. [excited] Follow, so you're here the second it drops!",
+      "text": "Then we stake it out. Follow, so you're here the second it drops!"
+    }
+  ]
+}

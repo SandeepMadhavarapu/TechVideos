@@ -1,0 +1,235 @@
+{
+  "slug": "2026-11-03-ep3-the-freezers",
+  "episode": "EP.3",
+  "series": "BYTE & GLITCH",
+  "title": "The freezers",
+  "voice_dir": "voices/ep3",
+  "tail": 0.6,
+  "music_mood": "absurd",
+  "voices": {
+    "byte": {
+      "provider": "elevenlabs",
+      "voice_id": "wfDOIda26ysF4KJAAUlG",
+      "name": "EJ Calm",
+      "model": "eleven_v4"
+    },
+    "glitch": {
+      "provider": "elevenlabs",
+      "voice_id": "S0ypc51SmsvcKXTWvjqJ",
+      "name": "Kai - Energetic Anime Hero",
+      "model": "eleven_v4"
+    }
+  },
+  "cover": {
+    "headline": "HACKERS COOKED\nTHE FREEZERS",
+    "sub": "50°C. In a supermarket.",
+    "set": "supermarket",
+    "prop": "heat",
+    "glitch": "panic",
+    "byte": "serious"
+  },
+  "caption": "Glitch went grocery shopping... and the freezers were HOT 🔥🧊\n\nPer Reuters (Nov 2): hackers pushed supermarket fridges in Sweden and Estonia to 50°C, and dozens of stores were hit in Belgium. Last month, hundreds of French supermarkets were hit the same way. Nobody has claimed it.\n\nWhat would you grab first? 👇\nPart 3: Glitch leaves Earth 🚀",
+  "hashtags": [
+    "#Cybersecurity",
+    "#Hackers",
+    "#TechNews",
+    "#Europe",
+    "#Supermarket",
+    "#IoT",
+    "#TechStories",
+    "#AnimatedSeries"
+  ],
+  "sources": [
+    {
+      "id": "fridge",
+      "outlet": "Reuters",
+      "url": "cp24.com (Reuters)",
+      "date": "Nov 2, 2026",
+      "headline": "European supermarkets hit by new fridge cyber attack",
+      "link": "https://www.cp24.com/news/world/2026/11/02/european-supermarkets-hit-by-new-fridge-cyber-attack/"
+    },
+    {
+      "id": "euro",
+      "outlet": "Euronews",
+      "url": "euronews.com",
+      "date": "Nov 2, 2026",
+      "headline": "Cyberattack hits Belgian supermarket fridges and freezers",
+      "link": "https://www.euronews.com/2026/11/02/cyberattack-hits-belgian-supermarket-fridges-and-freezers"
+    },
+    {
+      "id": "fridge_fr",
+      "outlet": "Irish Examiner",
+      "url": "irishexaminer.com",
+      "date": "Oct 12, 2026",
+      "headline": "Hackers force fridge temperatures in hundreds of supermarkets up to 50C overnight",
+      "link": "https://www.irishexaminer.com/world/arid-41923315.html"
+    }
+  ],
+  "scenes": [
+    {
+      "speaker": "glitch",
+      "text": "Wait. Why is the freezer... HOT?!",
+      "voice_prompt": "[horrified] Wait. Why is the freezer... HOT?!",
+      "set": "supermarket",
+      "prop": "heat",
+      "mood": {
+        "glitch": "panic",
+        "byte": "hidden"
+      },
+      "sticker": "THE FREEZERS\nARE HOT",
+      "sfx": [
+        "hit"
+      ],
+      "shot": "close_glitch",
+      "insert": {
+        "type": "thermo",
+        "value": 50
+      },
+      "insert_at": 1
+    },
+    {
+      "speaker": "byte",
+      "text": "Hackers. Overnight into Monday, supermarket fridges across Europe were hijacked.",
+      "voice_prompt": "Hackers. Overnight into Monday, supermarket fridges across Europe were hijacked.",
+      "set": "supermarket",
+      "prop": "heat",
+      "enter": "byte",
+      "mood": {
+        "glitch": "shocked",
+        "byte": "serious"
+      },
+      "source": "fridge",
+      "sfx": [
+        "whoosh",
+        "ding"
+      ],
+      "insert": {
+        "type": "map",
+        "pins": [
+          "BELGIUM",
+          "LUXEMBOURG",
+          "SWEDEN",
+          "ESTONIA"
+        ]
+      },
+      "insert_at": 1
+    },
+    {
+      "speaker": "byte",
+      "text": "In Sweden and Estonia, they were set to fifty degrees.",
+      "voice_prompt": "In Sweden and Estonia, they were set to fifty degrees.",
+      "set": "supermarket",
+      "prop": "heat",
+      "mood": {
+        "glitch": "shocked",
+        "byte": "serious"
+      },
+      "source": "fridge",
+      "sticker": "",
+      "stat": "50°C",
+      "stat_label": "Sweden & Estonia",
+      "sfx": [
+        "ding"
+      ],
+      "pause_before": 0.3
+    },
+    {
+      "speaker": "glitch",
+      "text": "Fifty?! That's not a freezer, that's soup!",
+      "voice_prompt": "[outraged] Fifty?! That's not a freezer, that's soup!",
+      "set": "supermarket",
+      "prop": "heat",
+      "mood": {
+        "glitch": "shocked",
+        "byte": "smirk"
+      },
+      "sfx": [
+        "pop"
+      ],
+      "shot": "close_glitch"
+    },
+    {
+      "speaker": "byte",
+      "text": "Belgium got hit too. Delhaize alone counted about forty stores.",
+      "voice_prompt": "Belgium got hit too. Delhaize alone counted about forty stores.",
+      "set": "supermarket",
+      "prop": "heat",
+      "mood": {
+        "glitch": "listening",
+        "byte": "serious"
+      },
+      "source": "euro",
+      "stat": "~40",
+      "stat_label": "Delhaize stores in Belgium",
+      "sfx": [
+        "ding"
+      ]
+    },
+    {
+      "speaker": "byte",
+      "text": "And it's the second wave. Last month, hundreds of French supermarkets were hit the same way.",
+      "voice_prompt": "And it's the second wave. Last month, hundreds of French supermarkets were hit the same way.",
+      "set": "supermarket",
+      "prop": "heat",
+      "mood": {
+        "glitch": "sad",
+        "byte": "serious"
+      },
+      "source": "fridge_fr",
+      "sfx": [
+        "hit"
+      ],
+      "pause_before": 0.3,
+      "insert": {
+        "type": "map",
+        "pins": [
+          "FRANCE"
+        ],
+        "label": "OCT 12 · HUNDREDS OF STORES"
+      },
+      "insert_at": 1
+    },
+    {
+      "speaker": "glitch",
+      "text": "Who's doing this?",
+      "voice_prompt": "[whispering] Who's doing this?",
+      "set": "supermarket",
+      "prop": "heat",
+      "mood": {
+        "glitch": "whisper",
+        "byte": "serious"
+      },
+      "shot": "close_glitch"
+    },
+    {
+      "speaker": "byte",
+      "text": "Nobody's claimed it.",
+      "voice_prompt": "Nobody's claimed it.",
+      "set": "supermarket",
+      "prop": "heat",
+      "mood": {
+        "glitch": "suspicious",
+        "byte": "serious"
+      },
+      "source": "fridge",
+      "sfx": []
+    },
+    {
+      "speaker": "glitch",
+      "text": "That's it. Earth is cancelled. I'm moving to space.",
+      "voice_prompt": "[determined] That's it. Earth is cancelled. I'm moving to space.",
+      "set": "supermarket",
+      "prop": "heat",
+      "mood": {
+        "glitch": "determined",
+        "byte": "smirk"
+      },
+      "sticker": "PART 3 →",
+      "sfx": [
+        "whoosh"
+      ],
+      "outro": "part3",
+      "shot": "two"
+    }
+  ]
+}

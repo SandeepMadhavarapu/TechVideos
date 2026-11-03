@@ -1,0 +1,216 @@
+{
+  "slug": "2026-11-03-ep4-the-space-haiku",
+  "episode": "EP.4",
+  "series": "BYTE & GLITCH",
+  "title": "The space haiku",
+  "voice_dir": "voices/ep4",
+  "tail": 1.0,
+  "music_mood": "dreamy",
+  "voices": {
+    "byte": {
+      "provider": "elevenlabs",
+      "voice_id": "wfDOIda26ysF4KJAAUlG",
+      "name": "EJ Calm",
+      "model": "eleven_v4"
+    },
+    "glitch": {
+      "provider": "elevenlabs",
+      "voice_id": "S0ypc51SmsvcKXTWvjqJ",
+      "name": "Kai - Energetic Anime Hero",
+      "model": "eleven_v4"
+    }
+  },
+  "cover": {
+    "headline": "THE FIRST AI\nIN SPACE...",
+    "sub": "...was asked for a haiku",
+    "set": "space",
+    "prop": "satellite",
+    "glitch": "shocked_happy",
+    "byte": "smirk"
+  },
+  "caption": "Glitch escaped to space... and an AI already lives there 🛰️\n\nPer Google (Oct 30): its Project Suncatcher prototype satellite, launched Oct 1, ran Gemma 4 on a data-center-class TPU in orbit. Its first prompt: a haiku about being in space. The answer came down over Svalbard, Norway.\n\nGlitch's haiku is 100% original 😤 Write a better one 👇",
+  "hashtags": [
+    "#AI",
+    "#Google",
+    "#Space",
+    "#Satellite",
+    "#TechNews",
+    "#Haiku",
+    "#TechStories",
+    "#AnimatedSeries"
+  ],
+  "sources": [
+    {
+      "id": "orbit",
+      "outlet": "Google",
+      "url": "blog.google",
+      "date": "Oct 30, 2026",
+      "headline": "We've received our first response from the Project Suncatcher prototype satellite",
+      "link": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/"
+    }
+  ],
+  "scenes": [
+    {
+      "speaker": "glitch",
+      "text": "I moved to space to escape the internet... and there's an AI up here?!",
+      "voice_prompt": "[relieved] I moved to space to escape the internet... [shocked] and there's an AI up here?!",
+      "set": "space",
+      "prop": "satellite",
+      "mood": {
+        "glitch": "shocked",
+        "byte": "hidden"
+      },
+      "sticker": "AN AI\nIN ORBIT",
+      "sfx": [
+        "whoosh"
+      ],
+      "shot": "close_glitch"
+    },
+    {
+      "speaker": "byte",
+      "text": "Google's Suncatcher satellite. It's carrying the same class of AI chip Google uses in its data centers.",
+      "voice_prompt": "Google's Suncatcher satellite. It's carrying the same class of AI chip Google uses in its data centers.",
+      "set": "space",
+      "prop": "satellite",
+      "enter": "byte",
+      "mood": {
+        "glitch": "suspicious",
+        "byte": "proud"
+      },
+      "source": "orbit",
+      "sfx": [
+        "ding"
+      ],
+      "insert": {
+        "type": "satellite",
+        "label": "PROJECT SUNCATCHER · LAUNCHED OCT 1"
+      },
+      "insert_at": 0
+    },
+    {
+      "speaker": "byte",
+      "text": "And last week, it sent Google its first answer from orbit.",
+      "voice_prompt": "And last week, it sent Google its first answer from orbit.",
+      "set": "space",
+      "prop": "satellite",
+      "mood": {
+        "glitch": "listening",
+        "byte": "calm"
+      },
+      "source": "orbit",
+      "sfx": [
+        "whoosh"
+      ],
+      "insert": {
+        "type": "uplink"
+      },
+      "insert_at": 0
+    },
+    {
+      "speaker": "glitch",
+      "text": "Wait, what did they ask it?!",
+      "voice_prompt": "[excited] Wait, what did they ask it?!",
+      "set": "space",
+      "prop": "satellite",
+      "mood": {
+        "glitch": "hyped",
+        "byte": "smirk"
+      },
+      "shot": "close_glitch",
+      "sfx": [
+        "pop"
+      ]
+    },
+    {
+      "speaker": "byte",
+      "text": "For a haiku. About being in space. It beamed the answer down over Norway.",
+      "voice_prompt": "For a haiku. About being in space. It beamed the answer down over Norway.",
+      "set": "space",
+      "prop": "satellite",
+      "mood": {
+        "glitch": "shocked_happy",
+        "byte": "happy"
+      },
+      "source": "orbit",
+      "sfx": [
+        "ding"
+      ],
+      "pause_before": 0.4,
+      "insert": {
+        "type": "downlink",
+        "label": "SVALBARD, NORWAY"
+      },
+      "insert_at": 1
+    },
+    {
+      "speaker": "glitch",
+      "text": "Okay. My turn. A haiku about my week.",
+      "voice_prompt": "[clears throat, dramatic] Okay. My turn. A haiku about my week.",
+      "set": "space",
+      "prop": "",
+      "mood": {
+        "glitch": "determined",
+        "byte": "calm"
+      },
+      "shot": "close_glitch",
+      "sfx": []
+    },
+    {
+      "speaker": "glitch",
+      "text": "Crypto vault, drained dry. Freezers hot enough for soup. Space, at least, writes verse.",
+      "voice_prompt": "[dramatic, slow] Crypto vault, drained dry. [pause] Freezers hot enough for soup. [pause] Space, at least, writes verse.",
+      "set": "space",
+      "prop": "",
+      "mood": {
+        "glitch": "whisper",
+        "byte": "calm"
+      },
+      "sfx": [
+        "ding"
+      ],
+      "insert": {
+        "type": "haiku",
+        "lines": [
+          "Crypto vault, drained dry",
+          "Freezers hot enough for soup",
+          "Space, at least, writes verse"
+        ],
+        "by": "— Glitch"
+      },
+      "insert_at": "all"
+    },
+    {
+      "speaker": "byte",
+      "text": "...Honestly? Not bad.",
+      "voice_prompt": "[pause, impressed] ...Honestly? Not bad.",
+      "set": "space",
+      "prop": "",
+      "mood": {
+        "glitch": "hyped",
+        "byte": "happy"
+      },
+      "sfx": [
+        "pop"
+      ],
+      "pause_before": 0.5,
+      "shot": "close_byte"
+    },
+    {
+      "speaker": "glitch",
+      "text": "Follow for my poetry career!",
+      "voice_prompt": "[proud] Follow for my poetry career!",
+      "set": "space",
+      "prop": "",
+      "mood": {
+        "glitch": "hyped",
+        "byte": "smirk"
+      },
+      "sticker": "FOLLOW",
+      "outro": "follow",
+      "sfx": [
+        "hit"
+      ],
+      "shot": "two"
+    }
+  ]
+}

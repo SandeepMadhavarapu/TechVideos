@@ -1,0 +1,20 @@
+{
+  "timezone": "Africa/Nairobi",
+  "post_time": "21:00",
+  "post_days": ["Mon", "Wed", "Sat"],
+  "claude_model": "claude-sonnet-5-5",
+  "feeds": {
+    "global": [
+      "https://techcrunch.com/feed/",
+      "https://www.theverge.com/rss/index.xml",
+      "https://feeds.arstechnica.com/arstechnica/index",
+      "https://hnrss.org/frontpage?points=300"
+    ],
+    "africa": [
+      "https://techcabal.com/feed/",
+      "https://techpoint.africa/feed/",
+      "https://disruptafrica.com/feed/"
+    ]
+  },
+  "africa_share": 0.33
+}
