@@ -1,0 +1,31 @@
+name: Offline draft checks
+on:
+  push:
+    paths: ['scripts/write-draft.sh','.github/workflows/daily-draft.yml','.github/workflows/draft-checks.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          ruby -ryaml -e 'YAML.load_file(".github/workflows/daily-draft.yml")'
+          script="$PWD/scripts/write-draft.sh"
+          cd "$(mktemp -d)"
+          mkdir stories
+          export GITHUB_OUTPUT="$PWD/out" TOPIC="two words" AFRICA=true
+          echo 'raise SystemExit(1)' > write_story.py
+          if bash "$script"; then exit 1; fi
+          echo 'print("")' > write_story.py
+          if bash "$script"; then exit 1; fi
+          test ! -s "$GITHUB_OUTPUT"
+          echo '{}' > stories/example.json
+          echo 'import sys,os; assert sys.argv[1:]==["--topic=two words","--africa"]; print(os.path.abspath("stories/example.json"))' > write_story.py
+          bash "$script"
+          grep -Fx 'story=stories/example.json' out
+          grep -Fx 'slug=example' out

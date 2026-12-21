@@ -23,7 +23,26 @@ permissions:
 concurrency: daily-draft
 
 jobs:
+  configuration:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [[ -z "${KEY//[[:space:]]/}" ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Draft skipped. ANTHROPIC_API_KEY is unavailable."
+            echo "Draft skipped. Configure ANTHROPIC_API_KEY in repository Actions secrets." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
   draft:
+    needs: configuration
+    if: needs.configuration.outputs.ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -44,13 +63,9 @@ jobs:
         id: write
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          ARGS=""
-          if [ -n "${{ github.event.inputs.topic }}" ]; then ARGS="--topic \"${{ github.event.inputs.topic }}\""; fi
-          if [ "${{ github.event.inputs.africa }}" = "true" ]; then ARGS="$ARGS --africa"; fi
-          STORY=$(eval python write_story.py $ARGS | tail -n 1)
-          echo "story=$STORY" >> "$GITHUB_OUTPUT"
-          echo "slug=$(basename "$STORY" .json)" >> "$GITHUB_OUTPUT"
+          TOPIC: ${{ inputs.topic }}
+          AFRICA: ${{ inputs.africa }}
+        run: bash scripts/write-draft.sh
 
       - name: Fact-check (AI)
         id: factcheck
@@ -67,7 +82,10 @@ jobs:
 
       - name: Queue at next slot
         id: queue
-        run: echo "post_at=$(python queue_draft.py "${{ steps.write.outputs.story }}")" >> "$GITHUB_OUTPUT"
+        run: |
+          POST_AT=$(python queue_draft.py "${{ steps.write.outputs.story }}")
+          test -n "$POST_AT"
+          echo "post_at=$POST_AT" >> "$GITHUB_OUTPUT"
 
       - name: Open pull request
         env:
