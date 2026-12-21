@@ -1,5 +1,24 @@
 # VerifyTech · Byte & Glitch
 
+<!-- atlas:overview -->
+![Story / fact check / human review](docs/overview-flow.svg)
+
+[**Project guide ↗**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/#0/15) · [Evidence](README.md) · [Other projects](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/atlas/)
+
+<details>
+<summary>Move a news idea through an animation pipeline.</summary>
+
+Story preparation and fact checks precede human review.
+
+**Evidence** — An approval step separates generation from publishing.
+
+**Limits** — Review sources and permissions before publishing.
+
+**Try it** — Read the local workflow and review a story offline.
+
+</details>
+<!-- /atlas:overview -->
+
 Story-driven animated tech-news Reels, made and posted by an AI pipeline with a human approval step.
 Glitch (a broke, chaotic hexagon AI) gets into trouble, and Byte (his calm robot mentor) explains the news. Every fact has an on-screen source.
 
